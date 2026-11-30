@@ -249,7 +249,7 @@ export function ProjectsShowcase() {
                         src={screen.src}
                         alt={screen.alt}
                         fill
-                        sizes="(min-width: 1024px) 52vw, 92vw"
+                        sizes="(min-width: 1024px) 57vw, 92vw"
                         className={styles.shot}
                         data-selected={screenIndex === (shown[item.slug] ?? 0)}
                         draggable={false}

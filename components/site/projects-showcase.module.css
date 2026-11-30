@@ -257,12 +257,13 @@
 }
 
 /* Right column: the browser window ------------------------------------- */
+/* No padding: the window fills the column up to the card's top, right and bottom borders. */
 .stage {
   position: relative;
   min-width: 0;
-  padding: 24px 24px 24px 0;
 }
 
+/* Square corners; the card's own rounded clip shapes the two corners that meet its edges. */
 .browser {
   position: relative;
   display: flex;
@@ -270,7 +271,7 @@
   min-height: 0;
   flex-direction: column;
   overflow: hidden;
-  border-radius: 20px;
+  border-radius: 0;
   background: #fff;
   box-shadow:
     0 0 0 1px #cfd5e2,
@@ -693,8 +694,10 @@
     padding: 0 16px;
   }
 
+  /* Inset from the card's edges here, so the window gets its own rounded corners back. */
   .browser {
     height: auto;
+    border-radius: 20px;
   }
 
   /* The pills above already switch projects, so the window keeps only its dots. */
