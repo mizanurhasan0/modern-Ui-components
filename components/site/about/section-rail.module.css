@@ -1,0 +1,89 @@
+/* Fixed beside the content, where wide screens have room outside the page container. Hidden elsewhere. */
+.rail {
+  position: fixed;
+  z-index: 20;
+  top: 50%;
+  left: 14px;
+  display: none;
+  transform: translateY(-50%);
+}
+
+.rail ul {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border: 1.5px solid #cfd8e6;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 24px 48px -36px rgba(26, 39, 66, 0.28);
+}
+
+.link {
+  position: relative;
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 50%;
+  color: #6b7487;
+  transition:
+    color 200ms ease,
+    background-color 200ms ease;
+}
+
+.link svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.link:hover {
+  color: #111318;
+  background: #f2f5fa;
+}
+
+.link[aria-current="true"] {
+  color: #2459ed;
+  background: #e9efff;
+}
+
+/* The section's name, shown beside the icon on hover and keyboard focus. */
+.tip {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 12px);
+  translate: 0 -50%;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: #111318;
+  color: #fff;
+  font: 500 12px/1.2 var(--font-geist-mono), ui-monospace, monospace;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 150ms ease;
+}
+
+.link:hover .tip,
+.link:focus-visible .tip {
+  opacity: 1;
+}
+
+@media (min-width: 1360px) {
+  .rail {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link,
+  .tip {
+    transition: none;
+  }
+}

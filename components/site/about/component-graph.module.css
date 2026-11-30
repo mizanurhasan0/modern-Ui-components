@@ -1,0 +1,8 @@
+/* The canvas fills its panel; the drawing code sizes itself to the box. */
+.canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}

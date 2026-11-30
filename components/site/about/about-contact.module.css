@@ -1,0 +1,49 @@
+.section {
+  display: grid;
+}
+
+/* Channels on the left and the message form on the right; channels alone, full width, until the form exists. */
+.panel {
+  display: grid;
+  gap: 28px;
+  padding: 28px;
+}
+
+.panel[data-form="true"] {
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+  align-items: start;
+}
+
+.title {
+  margin: 0 0 16px;
+  color: #111318;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 900px) {
+  .panel[data-form="true"] {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .panel {
+    padding: 20px;
+  }
+
+  .list {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

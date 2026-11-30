@@ -118,6 +118,12 @@ npm start      # Serve the production build
 
 Stack: **Next.js 16.3.8 · React 19 · TypeScript · Tailwind CSS 4**. Creative Login also uses **Three.js**.
 
+The `/about` message form appears only when `NEXT_PUBLIC_FORMSPREE_FORM_ID` holds a [Formspree](https://formspree.io) form id. Without it the page shows direct contact links instead. Set it in `.env.local`, which is never committed:
+
+```bash
+NEXT_PUBLIC_FORMSPREE_FORM_ID=your_form_id
+```
+
 ## Reuse a component
 
 1. Open the component’s **Code** tab in the running app.

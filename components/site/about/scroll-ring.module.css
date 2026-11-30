@@ -1,0 +1,81 @@
+/* Fixed in the bottom-right corner on desktop and tablet; hidden on phones, where it would cover the page. */
+.ring {
+  position: fixed;
+  z-index: 20;
+  right: 22px;
+  bottom: 22px;
+  display: none;
+  width: 64px;
+  height: 64px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: #111318;
+  box-shadow:
+    0 0 0 1.5px #cfd8e6,
+    0 24px 48px -30px rgba(26, 39, 66, 0.45);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 250ms ease,
+    transform 200ms ease;
+}
+
+.ring[data-shown="true"] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.ring:hover {
+  transform: translateY(-2px);
+}
+
+.ring svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.track {
+  fill: none;
+  stroke: #e4e8ee;
+  stroke-width: 4;
+}
+
+.bar {
+  fill: none;
+  stroke: #2459ed;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.text {
+  font: 600 12px/1 var(--font-geist-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.text i {
+  font-size: 9px;
+  font-style: normal;
+}
+
+@media (min-width: 1024px) {
+  .ring {
+    display: grid;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring {
+    transition: none;
+  }
+
+  .ring:hover {
+    transform: none;
+  }
+}

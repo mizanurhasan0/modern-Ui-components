@@ -1,0 +1,153 @@
+.section {
+  display: grid;
+}
+
+.list {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.role {
+  padding: 24px 28px 26px;
+}
+
+.roleHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e4e8ee;
+}
+
+.company {
+  margin: 0;
+  color: #111318;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.total {
+  margin: 0;
+  color: #667085;
+  font: 500 12px/1.4 var(--font-geist-mono), ui-monospace, monospace;
+}
+
+/* A role hangs off the card's timeline. */
+.entry {
+  position: relative;
+  margin-top: 20px;
+  padding-left: 24px;
+}
+
+.entry::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  bottom: -6px;
+  left: 4px;
+  width: 1px;
+  background: #dbe3ef;
+}
+
+.entry::after {
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: 0;
+  width: 9px;
+  height: 9px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #2459ed;
+  box-shadow: 0 0 0 1.5px #2459ed;
+}
+
+.entryBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 20px;
+}
+
+.entryTitle {
+  margin: 0;
+  color: #111318;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.kind {
+  margin: 4px 0 0;
+  color: #667085;
+  font: 500 12px/1.4 var(--font-geist-mono), ui-monospace, monospace;
+}
+
+.dates {
+  margin: 0;
+  color: #596273;
+  font: 500 12.5px/1.5 var(--font-geist-mono), ui-monospace, monospace;
+  text-align: right;
+}
+
+.dates span {
+  display: block;
+  color: #8a93a3;
+}
+
+.summary {
+  max-width: 80ch;
+  margin: 12px 0 0;
+  color: #3e4c63;
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+
+.points {
+  display: grid;
+  gap: 6px;
+  max-width: 80ch;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.points li {
+  position: relative;
+  padding-left: 16px;
+  color: #3e4c63;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.points li::before {
+  content: "";
+  position: absolute;
+  top: 0.66em;
+  left: 2px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #2459ed;
+}
+
+.tags {
+  margin-top: 14px;
+}
+
+@media (max-width: 640px) {
+  .role {
+    padding: 20px 20px 22px;
+  }
+
+  .dates {
+    text-align: left;
+  }
+}

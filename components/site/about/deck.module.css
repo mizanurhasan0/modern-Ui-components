@@ -1,0 +1,225 @@
+/* Shared pieces of the /about page: each section's header, the cards, stat tiles, pills and buttons. */
+
+/* Every section is a link target (the section rail, the header's Contact link), so anchors land below the sticky site header. */
+.section {
+  scroll-margin-top: 112px;
+}
+
+.eyebrow {
+  margin: 0;
+  color: #174bb8;
+  font: 600 11px/1.4 var(--font-geist-mono), ui-monospace, monospace;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.eyebrow span {
+  padding-inline: 0.35rem;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 24px;
+  margin: 10px 0 18px;
+}
+
+.title {
+  margin: 0;
+  color: #111318;
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+}
+
+.note {
+  margin: 0;
+  color: #667085;
+  font: 500 12px/1.4 var(--font-geist-mono), ui-monospace, monospace;
+}
+
+.lede {
+  max-width: 64ch;
+  margin: -8px 0 18px;
+  color: #596273;
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+
+/* The card each section is built from: the same shell as the home page's projects card. */
+.card {
+  border: 1.5px solid #cfd8e6;
+  border-radius: 28px;
+  background: #fff;
+  box-shadow: 0 24px 48px -36px rgba(26, 39, 66, 0.28);
+}
+
+/* Stat tile: a mono label over a large number and a line of context. */
+.tile {
+  padding: 18px 20px;
+  border: 1px solid #e4e8ee;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.label {
+  margin: 0;
+  color: #667085;
+  font: 600 10.5px/1.4 var(--font-geist-mono), ui-monospace, monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.value {
+  display: block;
+  margin: 6px 0 0;
+  color: #111318;
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.hint {
+  display: block;
+  margin: 6px 0 0;
+  color: #596273;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A tag. `--dot` colours the optional bullet. */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 9px;
+  border: 1px solid #e4e8ee;
+  border-radius: 6px;
+  background: #f7f9fc;
+  color: #26334d;
+  font: 500 11.5px/1 var(--font-geist-mono), ui-monospace, monospace;
+}
+
+.pill i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--dot, #2459ed);
+}
+
+.button {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.1rem;
+  padding: 0.38rem 0.43rem 0.38rem 1.2rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font: 600 0.8rem/1.2 var(--font-geist-sans), Arial, sans-serif;
+  letter-spacing: -0.012em;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    box-shadow 200ms ease,
+    transform 200ms ease;
+}
+
+.buttonPrimary {
+  border-color: #1f5cda;
+  background: linear-gradient(135deg, #296cf2, #1d55d3);
+  color: #fff;
+  box-shadow: 0 8px 20px -11px #174fc7a8, inset 0 1px #ffffff40;
+}
+
+.buttonSecondary {
+  border-color: #b5cbef;
+  background: #ffffffee;
+  color: #19499b;
+  box-shadow: 0 5px 17px -13px #194b9f73, inset 0 1px #fff;
+}
+
+.buttonPrimary:hover {
+  background: linear-gradient(135deg, #2768e9, #1648bf);
+  box-shadow: 0 11px 23px -10px #174fc79c, inset 0 1px #ffffff40;
+  transform: translateY(-2px);
+}
+
+.buttonSecondary:hover {
+  border-color: #4e87e6;
+  background: #f5f9ff;
+  box-shadow: 0 9px 20px -13px #194b9f80;
+  transform: translateY(-2px);
+}
+
+.button:active {
+  transform: translateY(0);
+}
+
+.button:disabled {
+  cursor: progress;
+  opacity: 0.72;
+  transform: none;
+}
+
+.buttonArrow {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  place-items: center;
+  border-radius: 50%;
+  transition: transform 200ms ease;
+}
+
+.buttonPrimary .buttonArrow {
+  background: #ffffff24;
+}
+
+.buttonSecondary .buttonArrow {
+  background: #ecf3ff;
+}
+
+.buttonArrow svg {
+  width: 17px;
+  height: 17px;
+}
+
+.button:hover:not(:disabled) .buttonArrow {
+  transform: translate(2px, -1px);
+}
+
+@media (max-width: 640px) {
+  .title {
+    font-size: 26px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .buttonArrow {
+    transition: none;
+  }
+
+  .button:hover:not(:disabled),
+  .button:hover:not(:disabled) .buttonArrow {
+    transform: none;
+  }
+}

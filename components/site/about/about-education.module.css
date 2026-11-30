@@ -1,0 +1,44 @@
+.section {
+  display: grid;
+}
+
+.school {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  padding: 24px 28px;
+}
+
+.degree {
+  margin: 8px 0 0;
+  color: #111318;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.name {
+  margin: 4px 0 0;
+  color: #596273;
+  font-size: 14.5px;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #1d50b5;
+  font: 600 13px/1.4 var(--font-geist-mono), ui-monospace, monospace;
+  text-decoration: none;
+}
+
+.link:hover {
+  color: #0f3683;
+}
+
+.linkIcon {
+  width: 15px;
+  height: 15px;
+}

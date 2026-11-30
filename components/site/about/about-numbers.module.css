@@ -1,0 +1,81 @@
+.section {
+  display: grid;
+  gap: 0;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr);
+  gap: 18px;
+  padding: 18px;
+}
+
+/* The graph's panel carries the same grid paper as the page, a shade stronger. */
+.visual {
+  position: relative;
+  min-height: 460px;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid #e4e8ee;
+  border-radius: 18px;
+  background-color: #f7f9fc;
+  background-image:
+    linear-gradient(#2459ed0a 1px, transparent 1px),
+    linear-gradient(90deg, #2459ed0a 1px, transparent 1px);
+  background-size: 13px 13px;
+}
+
+.caption {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  max-width: calc(100% - 32px);
+  padding: 9px 13px;
+  border-radius: 12px;
+  background: #fffffff2;
+  box-shadow:
+    0 0 0 1px #e4e8ee,
+    0 10px 24px -18px rgba(26, 39, 66, 0.4);
+}
+
+.caption strong {
+  display: block;
+  color: #111318;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.caption span {
+  display: block;
+  margin-top: 3px;
+  color: #596273;
+  font: 500 11.5px/1.4 var(--font-geist-mono), ui-monospace, monospace;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0;
+}
+
+.stat {
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .board {
+    grid-template-columns: 1fr;
+  }
+
+  .visual {
+    min-height: 340px;
+  }
+}
+
+@media (max-width: 560px) {
+  .tiles {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,3 +1,4 @@
+/* The /about page: a sheet of light grid paper that the sections' cards sit on. */
 .page {
   min-height: 100vh;
   background-color: #fcfdff;
@@ -6,37 +7,20 @@
   color: #10203e;
 }
 
+/* One column: the hero card, then one header-and-card group per section. */
 .container {
+  display: grid;
   width: 100%;
   max-width: var(--site-container-width);
+  gap: 56px;
   margin-inline: auto;
+  padding-block: 20px 120px;
   padding-inline: calc(var(--site-container-gutter) + 12px);
 }
 
-.heroBand {
-  border-bottom: 1px solid #d3e5ff;
-  background-color: #fbfdff;
-  background-image: linear-gradient(#e7f0fb52 1px, transparent 1px), linear-gradient(90deg, #e7f0fb52 1px, transparent 1px);
-  background-size: 13px 13px;
-}
-
-.introduction {
-  display: grid;
-  min-height: 484px;
-  grid-template-columns: minmax(0, 47.5%) minmax(0, 52.5%);
-  align-items: stretch;
-  padding-block: 13px 47px;
-}
-
-.introduction > :first-child { padding-right: 16px; }
-
-.experiments { scroll-margin-top: 116px; }
-
-@media (max-width: 1100px) {
-  .introduction { grid-template-columns: 1fr; gap: 8px; }
-  .introduction > :first-child { padding-right: 0; }
-}
-
-@media (max-width: 700px) {
-  .introduction { padding-block: 8px 22px; }
+@media (max-width: 640px) {
+  .container {
+    gap: 44px;
+    padding-block: 12px 96px;
+  }
 }

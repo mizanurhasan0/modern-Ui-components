@@ -15,7 +15,7 @@ const NAV_ITEMS: readonly NeumorphicNavItem[] = [
   { id: "work", label: "Work", href: "/#selected-work" },
   { id: "components", label: "Components", href: "/#collection" },
   { id: "about", label: "About", href: "/about" },
-  { id: "contact", label: "Contact", href: contactHref },
+  { id: "contact", label: "Contact", href: "/about#contact" },
 ];
 
 /** Matches the page background so the bar reads as softly raised from it. */

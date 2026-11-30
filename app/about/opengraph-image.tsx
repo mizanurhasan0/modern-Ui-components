@@ -9,7 +9,7 @@ export default function Image() {
   return renderOgCard({
     eyebrow: "About",
     title: "About Mizanur Hasan",
-    description: "SaaS and marketplace product work, professional experience, and interactive React component studies.",
+    description: "Experience, skills, selected case studies, and the Component Lab collection of live React components.",
     footer: `${new URL(siteUrl).host} · Full-stack developer · Frontend focused`,
   });
 }
