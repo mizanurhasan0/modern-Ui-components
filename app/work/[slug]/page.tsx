@@ -32,6 +32,8 @@ export default async function WorkPage({ params }: WorkPageProps) {
   const study = getCaseStudy(slug);
   if (!study) notFound();
   const otherStudy = caseStudies[(caseStudies.findIndex((item) => item.slug === study.slug) + 1) % caseStudies.length];
+  // Deep dives sit between Engineering and Screens, so the numbers of the cards after them depend on how many there are.
+  const diveCount = "deepDives" in study ? study.deepDives.length : 0;
 
   return (
     <main id="main-content" className="bg-[#f7f9fc] text-[#172238]">
@@ -132,8 +134,24 @@ export default async function WorkPage({ params }: WorkPageProps) {
               )}
             </section>
 
+            {"deepDives" in study &&
+              study.deepDives.map((dive, index) => (
+                <section key={dive.title} aria-labelledby={`${study.slug}-${dive.label.toLowerCase()}-heading`} className="rounded-[1.5rem] border border-[#e0e6f0] bg-white p-6 sm:p-9">
+                  <p className="font-mono text-xs font-semibold tracking-[0.13em] text-[#4262a9] uppercase">{String(index + 4).padStart(2, "0")} / {dive.label}</p>
+                  <h2 id={`${study.slug}-${dive.label.toLowerCase()}-heading`} className="mt-3 text-2xl font-semibold tracking-[-0.035em]">{dive.title}</h2>
+                  <div className="mt-6 grid gap-4 md:grid-cols-3">
+                    {dive.items.map((item) => (
+                      <div key={item.title} className="border-t border-[#dce5f3] pt-4">
+                        <h3 className="text-sm font-semibold text-[#1f3050]">{item.title}</h3>
+                        <p className="mt-2 text-sm leading-6 text-[#526079]">{item.detail}</p>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              ))}
+
             <section aria-labelledby="screens-heading" className="rounded-[1.5rem] border border-[#e0e6f0] bg-white p-6 sm:p-9">
-              <p className="font-mono text-xs font-semibold tracking-[0.13em] text-[#4262a9] uppercase">04 / Screens</p>
+              <p className="font-mono text-xs font-semibold tracking-[0.13em] text-[#4262a9] uppercase">{String(4 + diveCount).padStart(2, "0")} / Screens</p>
               <h2 id="screens-heading" className="mt-3 text-2xl font-semibold tracking-[-0.035em]">Product screens</h2>
               <p className="mt-3 text-sm leading-6 text-[#526079]">Selected views from the product interface and its operational workflows.</p>
               <div className="mt-6 grid gap-4 sm:grid-cols-2">
@@ -154,7 +172,7 @@ export default async function WorkPage({ params }: WorkPageProps) {
             </section>
 
             <section aria-labelledby="evidence-heading" className="rounded-[1.5rem] border border-[#e0e6f0] bg-white p-6 sm:p-9">
-              <p className="font-mono text-xs font-semibold tracking-[0.13em] text-[#4262a9] uppercase">05 / Evidence</p>
+              <p className="font-mono text-xs font-semibold tracking-[0.13em] text-[#4262a9] uppercase">{String(5 + diveCount).padStart(2, "0")} / Evidence</p>
               <h2 id="evidence-heading" className="mt-3 text-2xl font-semibold tracking-[-0.035em]">What this case demonstrates</h2>
               <p className="mt-4 text-[15px] leading-7 text-[#43516a]">{study.evidence}</p>
               <p className="mt-4 rounded-xl border border-[#dce5f3] bg-[#f7faff] p-4 text-sm leading-6 text-[#445571]">{study.availability}</p>
