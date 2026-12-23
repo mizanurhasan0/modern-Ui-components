@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "@/components/site/icons";
+import { BriefcaseIcon, FileTextIcon, MailIcon } from "@/components/site/icons";
 import portrait from "@/components/site/assets/hasan-desk.webp";
 import { contactHref, portfolioProfile } from "@/lib/portfolio-profile";
 import { aboutDetails } from "@/lib/profile-details";
@@ -39,13 +39,13 @@ export function AboutHero() {
           <a href={contactHref} className={`${deck.button} ${deck.buttonPrimary}`}>
             Email me
             <span className={deck.buttonArrow} aria-hidden="true">
-              <ArrowUpRight />
+              <MailIcon />
             </span>
           </a>
           <Link href="/#selected-work" className={`${deck.button} ${deck.buttonSecondary}`}>
             View work
             <span className={deck.buttonArrow} aria-hidden="true">
-              <ArrowUpRight />
+              <BriefcaseIcon />
             </span>
           </Link>
           <a
@@ -56,7 +56,7 @@ export function AboutHero() {
           >
             Résumé
             <span className={deck.buttonArrow} aria-hidden="true">
-              <ArrowUpRight />
+              <FileTextIcon />
             </span>
           </a>
         </div>

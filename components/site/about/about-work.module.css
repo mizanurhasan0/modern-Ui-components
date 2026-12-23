@@ -78,6 +78,12 @@
   width: 18px;
   height: 18px;
   flex: none;
+  transition: transform 240ms cubic-bezier(0.22, 1.4, 0.36, 1);
+}
+
+.link:hover .linkIcon,
+.link:focus-visible .linkIcon {
+  transform: scale(1.14) rotate(-8deg);
 }
 
 .summary {

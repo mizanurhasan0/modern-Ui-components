@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { components } from "@/lib/component-registry";
 import { GalleryThumbnail, getReducedMotion, subscribeReducedMotion } from "./gallery-thumbnail";
-import { ArrowUpRight } from "@/components/site/icons";
+import { CodeIcon } from "@/components/site/icons";
 import padStyles from "./helicopter-pad.module.css";
 
 const categories = [
@@ -262,8 +262,8 @@ export function ComponentGallery() {
                   <span className="text-[12px] font-medium text-[#454f65] group-hover:text-[#4866e9]">
                     View component
                   </span>
-                  <span className="flex size-8 items-center justify-center rounded-full border border-[#e4e8f0] text-[#5e6b85] transition-colors group-hover:border-[#4866e9] group-hover:bg-[#4866e9] group-hover:text-white">
-                    <ArrowUpRight className="size-3.5" />
+                  <span className="flex size-8 items-center justify-center rounded-full border border-[#e4e8f0] text-[#5e6b85] transition-all duration-200 group-hover:scale-108 group-hover:border-[#4866e9] group-hover:bg-[#4866e9] group-hover:text-white">
+                    <CodeIcon className="size-3.5 transition-transform duration-200 group-hover:scale-110 group-hover:-rotate-8" />
                   </span>
                 </div>
               </div>

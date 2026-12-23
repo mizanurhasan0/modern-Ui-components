@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { BookOpenIcon } from "@/components/site/icons";
 import { caseStudies } from "@/lib/case-studies";
 
 /** Studies already shown on the desk scene above; every other case study is listed here. */
@@ -49,10 +50,8 @@ export function MoreCaseStudies() {
                 </span>
                 <span className="mt-7 inline-flex min-h-12 w-fit items-center gap-4 rounded-full bg-[#111318] py-1.5 pr-1.5 pl-6 text-sm font-semibold text-white shadow-[0_8px_20px_-10px_#111318] transition-[background-color,box-shadow] duration-200 group-hover:bg-[#244bb0] group-hover:shadow-[0_12px_26px_-10px_#244bb0] group-focus-visible:bg-[#244bb0]">
                   Read the case study
-                  <span aria-hidden="true" className="grid size-9 place-items-center rounded-full bg-white text-[#111318] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-[#244bb0]">
-                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" className="transition-transform duration-200 group-hover:-rotate-45">
-                      <path d="M2.5 8h10.5M8.6 3.6 13 8l-4.4 4.4" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
+                  <span aria-hidden="true" className="grid size-9 place-items-center rounded-full bg-white text-[#111318] transition-transform duration-200 group-hover:scale-108 group-hover:text-[#244bb0]">
+                    <BookOpenIcon className="size-4 transition-transform duration-200 group-hover:scale-110 group-hover:-rotate-8" />
                   </span>
                 </span>
               </span>

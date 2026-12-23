@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useRef, useState, type KeyboardEvent } from "react";
+import { BookOpenIcon } from "@/components/site/icons";
 import { caseStudiesNewestFirst } from "@/lib/case-studies";
 import { siteUrl } from "@/lib/site";
 import styles from "./projects-showcase.module.css";
@@ -54,14 +55,6 @@ const PROJECTS: readonly Project[] = caseStudiesNewestFirst()
     };
   })
   .map((project, index) => ({ ...project, number: String(index + 1).padStart(2, "0") }));
-
-function ArrowIcon() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-      <path d="M3.5 10.5l7-7M4.6 3.5h5.9v5.9" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
 
 function StepIcon({ direction }: { direction: "prev" | "next" }) {
   return (
@@ -183,7 +176,7 @@ export function ProjectsShowcase() {
                 Read case study
                 <span className={styles.srOnly}> for {item.title}</span>
                 <span className={styles.ctaArrow} aria-hidden="true">
-                  <ArrowIcon />
+                  <BookOpenIcon />
                 </span>
               </Link>
             </section>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { BookOpenIcon, MailIcon } from "@/components/site/icons";
 import { JsonLd } from "@/components/site/json-ld";
 import { caseStudies, getCaseStudy } from "@/lib/case-studies";
 import { pageMetadata } from "@/lib/site";
@@ -188,16 +189,18 @@ export default async function WorkPage({ params }: WorkPageProps) {
               )}
               <div className="py-3"><dt className="text-xs text-[#65728a]">Product</dt><dd className="mt-1 text-sm font-semibold">{study.category}</dd></div>
             </dl>
-            <a href="mailto:eng.mizanur.hasan@gmail.com?subject=Let%27s%20discuss%20your%20project%20work" className="mt-5 inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-[#244bb0] px-4 text-sm font-semibold text-white hover:bg-[#193b92] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#244bb0]">
-              Discuss this work <span aria-hidden="true" className="ml-2">↗</span>
+            <a href="mailto:eng.mizanur.hasan@gmail.com?subject=Let%27s%20discuss%20your%20project%20work" className="group mt-5 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#244bb0] px-4 text-sm font-semibold text-white hover:bg-[#193b92] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#244bb0]">
+              Discuss this work <MailIcon className="size-4 transition-transform duration-200 group-hover:scale-115 group-hover:-rotate-8" />
             </a>
           </aside>
         </div>
 
         {otherStudy && (
-          <Link href={`/work/${otherStudy.slug}`} className="mt-10 flex min-h-24 items-center justify-between gap-4 rounded-[1.5rem] border border-[#dce5f0] bg-white p-6 transition-colors hover:border-[#aabde4] hover:bg-[#fafdff] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3152b4] sm:p-8">
+          <Link href={`/work/${otherStudy.slug}`} className="group mt-10 flex min-h-24 items-center justify-between gap-4 rounded-[1.5rem] border border-[#dce5f0] bg-white p-6 transition-colors hover:border-[#aabde4] hover:bg-[#fafdff] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3152b4] sm:p-8">
             <span><span className="block text-xs font-semibold tracking-[0.13em] text-[#65728a] uppercase">Next case study</span><span className="mt-2 block text-xl font-semibold text-[#172238]">{otherStudy.title}</span></span>
-            <span aria-hidden="true" className="text-2xl text-[#3152b4]">↗</span>
+            <span aria-hidden="true" className="grid size-11 shrink-0 place-items-center rounded-full bg-[#ecf3ff] text-[#3152b4] transition-transform duration-200 group-hover:scale-108">
+              <BookOpenIcon className="size-5 transition-transform duration-200 group-hover:scale-110 group-hover:-rotate-8" />
+            </span>
           </Link>
         )}
       </div>

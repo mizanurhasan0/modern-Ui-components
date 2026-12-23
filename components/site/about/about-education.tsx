@@ -1,4 +1,4 @@
-import { ArrowUpRight } from "@/components/site/icons";
+import { GraduationCapIcon } from "@/components/site/icons";
 import { describeMonths, monthsBetween, type Education } from "@/lib/profile-details";
 import { SectionHeader } from "./section-header";
 import deck from "./deck.module.css";
@@ -25,7 +25,7 @@ export function AboutEducation({ education, number }: { education: Education; nu
         {url ? (
           <a href={url} target="_blank" rel="noopener noreferrer" className={styles.link}>
             Visit school
-            <ArrowUpRight className={styles.linkIcon} />
+            <GraduationCapIcon className={styles.linkIcon} />
           </a>
         ) : null}
       </div>

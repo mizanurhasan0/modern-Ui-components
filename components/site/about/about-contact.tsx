@@ -1,4 +1,4 @@
-import { ArrowUpRight } from "@/components/site/icons";
+import { FileTextIcon, GitHubIcon, LinkedInIcon, MailIcon } from "@/components/site/icons";
 import { contactHref, portfolioProfile } from "@/lib/portfolio-profile";
 import { ContactForm } from "./contact-form";
 import { SectionHeader } from "./section-header";
@@ -29,7 +29,7 @@ export function AboutContact({ number, formId }: { number: number; formId?: stri
               <a href={contactHref} className={button}>
                 Email me
                 <span className={deck.buttonArrow} aria-hidden="true">
-                  <ArrowUpRight />
+                  <MailIcon />
                 </span>
               </a>
             </li>
@@ -37,7 +37,7 @@ export function AboutContact({ number, formId }: { number: number; formId?: stri
               <a href={portfolioProfile.github} {...external} className={`${deck.button} ${deck.buttonSecondary}`}>
                 GitHub
                 <span className={deck.buttonArrow} aria-hidden="true">
-                  <ArrowUpRight />
+                  <GitHubIcon />
                 </span>
               </a>
             </li>
@@ -45,7 +45,7 @@ export function AboutContact({ number, formId }: { number: number; formId?: stri
               <a href={portfolioProfile.linkedin} {...external} className={`${deck.button} ${deck.buttonSecondary}`}>
                 LinkedIn
                 <span className={deck.buttonArrow} aria-hidden="true">
-                  <ArrowUpRight />
+                  <LinkedInIcon />
                 </span>
               </a>
             </li>
@@ -53,7 +53,7 @@ export function AboutContact({ number, formId }: { number: number; formId?: stri
               <a href={portfolioProfile.resume} {...external} className={`${deck.button} ${deck.buttonSecondary}`}>
                 Résumé
                 <span className={deck.buttonArrow} aria-hidden="true">
-                  <ArrowUpRight />
+                  <FileTextIcon />
                 </span>
               </a>
             </li>
