@@ -26,46 +26,59 @@ export function AboutWork({ number }: { number: number }) {
         label="Featured work"
         headingId="work-heading"
         title="Selected case studies"
-        note="Product projects, written up"
-        lede={
-          <>
-            Each study covers the problem, what I owned, and how it was built. The same projects are browsable on
-            the{" "}
-            <Link href="/#selected-work" className={styles.homeLink}>
-              home page
-            </Link>
-            .
-          </>
-        }
+        note={`${studies.length} production case studies`}
+        lede="Production software I designed, architected, and shipped—covering the problem, technical ownership, and engineering decisions."
       />
 
       <div className={styles.grid}>
         {studies.map((study, index) => {
           const lead = study.screenshots[LEAD_SCREEN[study.slug] ?? 0] ?? study.screenshots[0];
+          const period = "period" in study ? study.period : null;
           // An odd number of cards leaves the last one alone in its row, so that one takes the full width.
           const alone = studies.length % 2 === 1 && index === studies.length - 1;
+          const order = String(index + 1).padStart(2, "0");
+
           return (
             <article key={study.slug} className={`${deck.card} ${styles.project} ${alone ? styles.projectWide : ""}`}>
-              <div className={styles.frame}>
-                <Image src={lead.src} alt={lead.alt} fill sizes="(max-width: 760px) 75vw, 44vw" className={styles.shot} />
-              </div>
-              <div className={styles.body}>
-                <p className={deck.label}>{study.category}</p>
-                <h3 className={styles.title}>
-                  <Link href={`/work/${study.slug}`} className={styles.link}>
-                    {study.title}
-                    <BookOpenIcon className={styles.linkIcon} />
-                  </Link>
-                </h3>
-                <p className={styles.summary}>{study.summary}</p>
-                <ul className={`${deck.pills} ${styles.tags}`} aria-label="Stack">
-                  {study.tags.map((tag) => (
-                    <li key={tag} className={deck.pill}>
-                      {tag}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              <Link href={`/work/${study.slug}`} className={styles.cardLink}>
+                <div className={styles.frame}>
+                  <Image
+                    src={lead.src}
+                    alt={lead.alt}
+                    fill
+                    sizes={alone ? "(max-width: 760px) 92vw, 55vw" : "(max-width: 760px) 92vw, 44vw"}
+                    className={styles.shot}
+                  />
+                  <span className={styles.indexBadge} aria-hidden="true">
+                    {order}
+                  </span>
+                </div>
+
+                <div className={styles.body}>
+                  <div className={styles.metaRow}>
+                    <p className={deck.label}>{study.category}</p>
+                    {period ? <span className={styles.period}>{period}</span> : null}
+                  </div>
+
+                  <h3 className={styles.title}>{study.title}</h3>
+                  <p className={styles.summary}>{study.summary}</p>
+
+                  <ul className={`${deck.pills} ${styles.tags}`} aria-label="Stack">
+                    {study.tags.map((tag) => (
+                      <li key={tag} className={deck.pill}>
+                        {tag}
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className={styles.footer}>
+                    <span className={styles.ctaText}>Read case study</span>
+                    <span className={styles.ctaBadge} aria-hidden="true">
+                      <BookOpenIcon className={styles.linkIcon} />
+                    </span>
+                  </div>
+                </div>
+              </Link>
             </article>
           );
         })}

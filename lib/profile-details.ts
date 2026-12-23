@@ -51,7 +51,7 @@ export const aboutDetails: ProfileDetails = {
     {
       period: "2024 – Present",
       title: "Frontend Engineer",
-      company: "Product team",
+      company: "Digital Pylot",
       summary:
         "Lead frontend work on a sales CRM workspace, including admin UI, API integrations, authentication, and realtime features.",
     },

@@ -51,6 +51,44 @@
 
 .tools {
   margin-top: 14px;
+  gap: 8px;
+}
+
+.toolPill {
+  padding: 6px 10px 6px 8px;
+  gap: 7px;
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    transform 180ms ease;
+}
+
+.toolPill:hover {
+  border-color: #c5d3ea;
+  background: #f0f5ff;
+  transform: translateY(-1px);
+}
+
+.toolIcon {
+  width: 16px;
+  height: 16px;
+  transition: transform 220ms cubic-bezier(0.22, 1.4, 0.36, 1);
+}
+
+.toolPill:hover .toolIcon {
+  transform: scale(1.16) rotate(-6deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toolPill,
+  .toolIcon {
+    transition: none;
+  }
+
+  .toolPill:hover,
+  .toolPill:hover .toolIcon {
+    transform: none;
+  }
 }
 
 @media (max-width: 760px) {

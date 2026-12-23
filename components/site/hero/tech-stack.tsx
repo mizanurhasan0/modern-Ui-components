@@ -112,9 +112,9 @@ export function TechStack({ activeId, onActiveChange }: Props) {
                           type="button"
                           aria-pressed={isSelected}
                           onClick={() => setSelected(isSelected ? null : { tool, category })}
-                          className="flex min-w-0 items-center gap-1.5 rounded-lg px-1 py-1.5 text-left text-[11.5px] leading-tight text-[#1f2937] transition hover:bg-[#f2f4f8] aria-pressed:bg-(--c)/10 aria-pressed:text-[#0f172a]"
+                          className="group flex min-w-0 items-center gap-1.5 rounded-lg px-1 py-1.5 text-left text-[11.5px] leading-tight text-[#1f2937] transition hover:bg-[#f2f4f8] aria-pressed:bg-(--c)/10 aria-pressed:text-[#0f172a]"
                         >
-                          <TechLogo tool={tool} className="size-5" />
+                          <TechLogo tool={tool} className="size-5 transition-transform duration-200 group-hover:scale-115 group-hover:-rotate-6" />
                           <span className="line-clamp-2 min-w-0">{tool.name}</span>
                         </button>
                       );

@@ -3,7 +3,6 @@ import { AboutContact } from "@/components/site/about/about-contact";
 import { AboutEducation } from "@/components/site/about/about-education";
 import { AboutExperience } from "@/components/site/about/about-experience";
 import { AboutHero } from "@/components/site/about/about-hero";
-import { AboutNumbers } from "@/components/site/about/about-numbers";
 import { AboutSkills } from "@/components/site/about/about-skills";
 import { AboutWork } from "@/components/site/about/about-work";
 import { ScrollRing } from "@/components/site/about/scroll-ring";
@@ -17,7 +16,7 @@ import { breadcrumbList, graph, personId, websiteId } from "@/lib/structured-dat
 import styles from "./about.module.css";
 
 const aboutDescription =
-  "Mizanur Hasan is a full-stack developer with a frontend focus. His experience, skills, selected case studies, and the Component Lab collection of live React components.";
+  "Mizanur Hasan is a frontend-focused Full-Stack Engineer building high-performance React, Next.js, TypeScript, Node.js, NestJS, Python, Laravel, PostgreSQL, and AWS applications.";
 
 export const metadata: Metadata = pageMetadata({
   title: "About Mizanur Hasan",
@@ -32,7 +31,6 @@ const educationSection: RailItem = { id: "education", label: "Education", icon: 
  * list, so a section that is left out takes its number with it.
  */
 const sections = [
-  { id: "numbers", label: "Lab in numbers", icon: "graph" },
   { id: "experience", label: "Experience", icon: "briefcase" },
   ...(aboutDetails.education ? [educationSection] : []),
   { id: "skills", label: "Skills", icon: "spark" },
@@ -84,7 +82,6 @@ export default function AboutPage() {
       <JsonLd data={aboutGraph} />
       <div className={styles.container}>
         <AboutHero />
-        <AboutNumbers number={place("numbers")} />
         <AboutExperience number={place("experience")} />
         {education ? <AboutEducation education={education} number={place("education")} /> : null}
         <AboutSkills number={place("skills")} />

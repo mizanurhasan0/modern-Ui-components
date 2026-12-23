@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import { TechLogo } from "@/components/site/hero/tech-logo";
 import { TECH_STACK } from "@/components/site/hero/tech-stack-data";
 import { SectionHeader } from "./section-header";
 import deck from "./deck.module.css";
@@ -30,8 +30,8 @@ export function AboutSkills({ number }: { number: number }) {
             <p className={styles.tagline}>{category.tagline}</p>
             <ul className={`${deck.pills} ${styles.tools}`} aria-label={`${category.label} tools`}>
               {category.tools.map((tool) => (
-                <li key={tool.name} className={deck.pill} style={{ "--dot": tool.color } as CSSProperties} title={tool.about}>
-                  <i aria-hidden="true" />
+                <li key={tool.name} className={`${deck.pill} ${styles.toolPill}`} title={tool.about}>
+                  <TechLogo tool={tool} className={styles.toolIcon} />
                   {tool.name}
                 </li>
               ))}

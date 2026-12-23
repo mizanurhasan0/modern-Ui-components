@@ -22,11 +22,13 @@ export function AboutHero() {
         </h1>
 
         <p className={styles.intro}>
-          A full-stack developer with a frontend focus. I build SaaS admin and marketplace interfaces, from
-          realtime CRM workflows to storefronts and the services behind them.
+          Senior-minded Frontend &amp; Full-Stack Engineer building high-performance web applications with React,
+          Next.js, TypeScript, and Tailwind CSS, backed by scalable APIs in Node.js, NestJS, Python, Laravel,
+          PostgreSQL, and AWS.
         </p>
         <p className={styles.intro}>
-          Component Lab is where I share smaller interaction studies and reusable React and Next.js code.
+          From real-time CRM workspaces and multi-vendor marketplaces to POS tools and reusable design systems, I
+          bridge product design and backend engineering to ship clean, maintainable software fast.
         </p>
 
         {/* Until an availability note exists, the pill carries the current role. */}

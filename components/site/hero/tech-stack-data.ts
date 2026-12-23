@@ -47,6 +47,8 @@ export const TECH_STACK: Category[] = [
       { name: "Node.js", icon: "nodedotjs", color: "#5fa04e", about: "JavaScript runtime for servers" },
       { name: "NestJS", icon: "nestjs", color: "#e0234e", about: "Structured, modular Node.js framework" },
       { name: "Express.js", icon: "express", color: "#111111", about: "Minimal Node.js web framework" },
+      { name: "Python", icon: "python", color: "#3776ab", about: "Backend services, scripting, and automation" },
+      { name: "Laravel", icon: "laravel", color: "#ff2d20", about: "Expressive PHP web application framework" },
       { name: "REST API", mark: "API", color: "#334155", about: "Resource-based HTTP APIs" },
       { name: "Web Socket", icon: "socketdotio", color: "#111111", about: "Real-time, two-way communication" },
       { name: "Prisma", icon: "prisma", color: "#2d3748", about: "Type-safe database ORM" },
