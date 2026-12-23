@@ -2,7 +2,7 @@
 
 **57 interactive UI components for React and Next.js**, built with TypeScript and Tailwind CSS 4. A portfolio of animated cards, carousels, forms, dashboards, and immersive navigation—with working demos and reusable source code.
 
-Built by **Mizanur Hasan**, a full-stack developer with a frontend focus. [Email](mailto:eng.mizanur.hasan@gmail.com) · [GitHub](https://github.com/mizanurhasan0) · [LinkedIn](https://www.linkedin.com/in/mizanur-hasan/) · [Full portfolio](https://mizanurhasan404.vercel.app/) · [Résumé](https://mizanurhasan404.vercel.app/resume.pdf)
+Built by **Mizanur Hasan**, a full-stack developer with a frontend focus. [Email](mailto:eng.mizanur.hasan@gmail.com) · [GitHub](https://github.com/mizanurhasan0) · [LinkedIn](https://www.linkedin.com/in/mizanur-hasan/) · [Full portfolio](https://mizanurhasan404.vercel.app/) · [Résumé](https://drive.google.com/uc?export=download&id=1FTMJI6CraMEYNg1uIyUuarjSHJNqJUyt)
 
 Browse the homepage’s animated thumbnails, open a component, try **Preview**, then switch to **Code** to copy or download it for your own project.
 

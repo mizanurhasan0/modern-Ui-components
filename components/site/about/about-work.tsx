@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "@/components/site/icons";
+import { BookOpenIcon } from "@/components/site/icons";
 import { caseStudiesNewestFirst } from "@/lib/case-studies";
 import { SectionHeader } from "./section-header";
 import deck from "./deck.module.css";
@@ -54,7 +54,7 @@ export function AboutWork({ number }: { number: number }) {
                 <h3 className={styles.title}>
                   <Link href={`/work/${study.slug}`} className={styles.link}>
                     {study.title}
-                    <ArrowUpRight className={styles.linkIcon} />
+                    <BookOpenIcon className={styles.linkIcon} />
                   </Link>
                 </h3>
                 <p className={styles.summary}>{study.summary}</p>

@@ -237,15 +237,27 @@
   border-radius: 50%;
   background: #fff;
   color: #111318;
-  transition: transform 0.3s cubic-bezier(0.2, 0.85, 0.25, 1);
+  transition: transform 0.3s cubic-bezier(0.22, 1.4, 0.36, 1);
+}
+
+.ctaArrow svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.3s cubic-bezier(0.22, 1.4, 0.36, 1);
 }
 
 .cta:hover {
   background: #2459ed;
 }
 
-.cta:hover .ctaArrow {
-  transform: translate(2px, -2px);
+.cta:hover .ctaArrow,
+.cta:focus-visible .ctaArrow {
+  transform: scale(1.08);
+}
+
+.cta:hover .ctaArrow svg,
+.cta:focus-visible .ctaArrow svg {
+  transform: scale(1.12) rotate(-8deg);
 }
 
 .cta:focus-visible,

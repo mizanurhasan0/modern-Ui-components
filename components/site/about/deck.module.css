@@ -186,7 +186,9 @@
   flex: none;
   place-items: center;
   border-radius: 50%;
-  transition: transform 200ms ease;
+  transition:
+    transform 240ms cubic-bezier(0.22, 1.4, 0.36, 1),
+    background-color 200ms ease;
 }
 
 .buttonPrimary .buttonArrow {
@@ -198,12 +200,34 @@
 }
 
 .buttonArrow svg {
-  width: 17px;
-  height: 17px;
+  width: 16px;
+  height: 16px;
+  transition: transform 260ms cubic-bezier(0.22, 1.4, 0.36, 1);
 }
 
-.button:hover:not(:disabled) .buttonArrow {
-  transform: translate(2px, -1px);
+.button:hover:not(:disabled) .buttonArrow,
+.button:focus-visible:not(:disabled) .buttonArrow {
+  transform: scale(1.08);
+}
+
+.button:hover:not(:disabled) .buttonArrow svg,
+.button:focus-visible:not(:disabled) .buttonArrow svg {
+  animation: iconPop 420ms cubic-bezier(0.22, 1.4, 0.36, 1) forwards;
+}
+
+@keyframes iconPop {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+  45% {
+    transform: scale(1.18) rotate(-10deg) translateY(-1px);
+  }
+  75% {
+    transform: scale(1.05) rotate(4deg);
+  }
+  100% {
+    transform: scale(1.1) rotate(-4deg);
+  }
 }
 
 @media (max-width: 640px) {
@@ -214,12 +238,19 @@
 
 @media (prefers-reduced-motion: reduce) {
   .button,
-  .buttonArrow {
+  .buttonArrow,
+  .buttonArrow svg {
     transition: none;
   }
 
   .button:hover:not(:disabled),
-  .button:hover:not(:disabled) .buttonArrow {
+  .button:hover:not(:disabled) .buttonArrow,
+  .button:focus-visible:not(:disabled) .buttonArrow {
     transform: none;
+  }
+
+  .button:hover:not(:disabled) .buttonArrow svg,
+  .button:focus-visible:not(:disabled) .buttonArrow svg {
+    animation: none;
   }
 }
