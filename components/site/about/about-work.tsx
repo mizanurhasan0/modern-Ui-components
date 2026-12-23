@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "@/components/site/icons";
-import { caseStudies } from "@/lib/case-studies";
+import { BookOpenIcon } from "@/components/site/icons";
+import { caseStudiesNewestFirst } from "@/lib/case-studies";
 import { SectionHeader } from "./section-header";
 import deck from "./deck.module.css";
 import styles from "./about-work.module.css";
@@ -12,13 +12,12 @@ const LEAD_SCREEN: Readonly<Record<string, number>> = {
   "multi-vendor-marketplace": 0,
   cartpos: 5,
   workgrid: 1,
+  "pdf-editor-x": 4,
 };
 
-const startYear = (study: (typeof caseStudies)[number]) => Number(study.period.match(/\d{4}/)?.[0] ?? 0);
-
-/** "Featured work": every case study as a card, newest first like the home page. */
+/** "Featured work": every case study as a card, in the same order as the home page. */
 export function AboutWork({ number }: { number: number }) {
-  const studies = [...caseStudies].sort((a, b) => startYear(b) - startYear(a));
+  const studies = caseStudiesNewestFirst();
 
   return (
     <section id="work" className={`${deck.section} ${styles.section}`} aria-labelledby="work-heading">
@@ -41,10 +40,12 @@ export function AboutWork({ number }: { number: number }) {
       />
 
       <div className={styles.grid}>
-        {studies.map((study) => {
+        {studies.map((study, index) => {
           const lead = study.screenshots[LEAD_SCREEN[study.slug] ?? 0] ?? study.screenshots[0];
+          // An odd number of cards leaves the last one alone in its row, so that one takes the full width.
+          const alone = studies.length % 2 === 1 && index === studies.length - 1;
           return (
-            <article key={study.slug} className={`${deck.card} ${styles.project}`}>
+            <article key={study.slug} className={`${deck.card} ${styles.project} ${alone ? styles.projectWide : ""}`}>
               <div className={styles.frame}>
                 <Image src={lead.src} alt={lead.alt} fill sizes="(max-width: 760px) 75vw, 44vw" className={styles.shot} />
               </div>
@@ -53,7 +54,7 @@ export function AboutWork({ number }: { number: number }) {
                 <h3 className={styles.title}>
                   <Link href={`/work/${study.slug}`} className={styles.link}>
                     {study.title}
-                    <ArrowUpRight className={styles.linkIcon} />
+                    <BookOpenIcon className={styles.linkIcon} />
                   </Link>
                 </h3>
                 <p className={styles.summary}>{study.summary}</p>

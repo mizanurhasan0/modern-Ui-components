@@ -1,7 +1,7 @@
 "use client";
 
 import type { CSSProperties, PointerEvent } from "react";
-import { ArrowUpRight } from "@/components/site/icons";
+import { BriefcaseIcon, ExternalLinkIcon } from "@/components/site/icons";
 import { portfolioProfile } from "@/lib/portfolio-profile";
 import styles from "./hero-actions.module.css";
 
@@ -24,8 +24,8 @@ export function HeroActions() {
       <a href="#selected-work" className={`${styles.button} ${styles.work}`} onPointerMove={followPointer} onPointerLeave={resetPointer} onPointerCancel={resetPointer}>
         <span className={styles.label}>View selected work</span>
         <span className={styles.arrow} aria-hidden="true">
-          <ArrowUpRight className={styles.outgoing} />
-          <ArrowUpRight className={styles.incoming} />
+          <BriefcaseIcon className={styles.outgoing} />
+          <BriefcaseIcon className={styles.incoming} />
         </span>
       </a>
       <a href={portfolioProfile.resume} target="_blank" rel="noopener noreferrer" className={`${styles.button} ${styles.resume}`}>
@@ -43,7 +43,7 @@ export function HeroActions() {
         </span>
         <span className={styles.tag} aria-hidden="true">
           PDF
-          <ArrowUpRight className={styles.tagArrow} />
+          <ExternalLinkIcon className={styles.tagArrow} />
         </span>
       </a>
     </div>

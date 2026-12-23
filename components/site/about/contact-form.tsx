@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { ArrowUpRight } from "@/components/site/icons";
+import { SendIcon } from "@/components/site/icons";
 import deck from "./deck.module.css";
 import styles from "./contact-form.module.css";
 
@@ -99,7 +99,7 @@ export function ContactForm({ formId }: { formId: string }) {
         <button type="submit" className={`${deck.button} ${deck.buttonPrimary}`} disabled={busy}>
           {busy ? "Sending…" : "Send message"}
           <span className={deck.buttonArrow} aria-hidden="true">
-            <ArrowUpRight />
+            <SendIcon />
           </span>
         </button>
         <p className={styles.state} role="status" data-tone={state}>

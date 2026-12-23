@@ -7,7 +7,7 @@ import { ComponentBackdrop } from "@/components/showcase/component-backdrop";
 import "@/components/showcase/component-detail.css";
 import { ComponentPreviewBySlug, ComponentThumbnailBySlug } from "@/components/showcase/component-preview-by-slug";
 import { components, getComponent } from "@/lib/component-registry";
-import { ArrowUpRight } from "@/components/site/icons";
+import { CodeIcon, GridIcon } from "@/components/site/icons";
 import { JsonLd } from "@/components/site/json-ld";
 import { pageMetadata } from "@/lib/site";
 import { breadcrumbList, creativeWork, graph } from "@/lib/structured-data";
@@ -189,8 +189,8 @@ export default async function ComponentPage({ params }: ComponentPageProps) {
             <p className="detail-section-eyebrow font-mono text-[10px] tracking-[0.18em] uppercase">Keep exploring</p>
             <h2 id="related-components" className="mt-3 text-[clamp(1.65rem,3vw,2.25rem)] leading-tight font-semibold tracking-[-0.05em] text-[#171b24]">More from the lab.</h2>
           </div>
-          <Link href="/#collection" className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[#3d4859] hover:text-[#0b0d12]">
-            View all components <ArrowUpRight className="size-4" />
+          <Link href="/#collection" className="group inline-flex items-center gap-1.5 text-[12px] font-medium text-[#3d4859] hover:text-[#0b0d12]">
+            View all components <GridIcon className="size-4 transition-transform duration-200 group-hover:scale-115 group-hover:rotate-6" />
           </Link>
         </div>
         <div className="mt-7 grid gap-4 sm:grid-cols-2">
@@ -198,7 +198,7 @@ export default async function ComponentPage({ params }: ComponentPageProps) {
             <Link key={component.slug} href={`/components/${component.slug}`} className="detail-related-card group flex min-h-[170px] flex-col justify-between rounded-2xl p-6 transition hover:border-[#c8d0dc] hover:shadow-[0_12px_34px_rgba(20,32,55,0.07)]">
               <div className="flex items-center justify-between gap-3">
                 <span className="detail-section-eyebrow font-mono text-[10px] tracking-[0.12em] uppercase">{component.category} / {component.number}</span>
-                <ArrowUpRight className="size-4 text-[#8993a2] transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#111318]" />
+                <CodeIcon className="size-4 text-[#8993a2] transition duration-200 group-hover:scale-115 group-hover:-rotate-8 group-hover:text-[#111318]" />
               </div>
               <div>
                 <h3 className="text-[20px] font-semibold tracking-[-0.04em] text-[#252b36]">{component.title}</h3>

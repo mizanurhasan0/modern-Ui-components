@@ -3,7 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useRef, useState, type KeyboardEvent } from "react";
-import { caseStudies } from "@/lib/case-studies";
+import { BookOpenIcon } from "@/components/site/icons";
+import { caseStudiesNewestFirst } from "@/lib/case-studies";
 import { siteUrl } from "@/lib/site";
 import styles from "./projects-showcase.module.css";
 
@@ -29,13 +30,13 @@ const SCREEN_PICKS: Readonly<Record<string, readonly number[]>> = {
   "multi-vendor-marketplace": [0, 2, 3],
   cartpos: [5, 3, 1],
   workgrid: [1, 6, 2],
+  "pdf-editor-x": [4, 1, 3],
 };
 
-const startYear = (project: Project) => Number(project.year ?? 0);
 const siteHost = new URL(siteUrl).host;
 
-/** Newest first by start year (ties keep case-study order), numbered by position so the index always reads 01, 02, 03... */
-const PROJECTS: readonly Project[] = caseStudies
+/** In `caseStudiesNewestFirst` order, numbered by position so the index always reads 01, 02, 03... */
+const PROJECTS: readonly Project[] = caseStudiesNewestFirst()
   .map((study) => {
     const shots: readonly Screen[] = study.screenshots;
     const picks = SCREEN_PICKS[study.slug] ?? [0, 1, 2];
@@ -53,16 +54,7 @@ const PROJECTS: readonly Project[] = caseStudies
       mobile: `/work/${study.slug}/mobile-page.jpg`,
     };
   })
-  .sort((a, b) => startYear(b) - startYear(a))
   .map((project, index) => ({ ...project, number: String(index + 1).padStart(2, "0") }));
-
-function ArrowIcon() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-      <path d="M3.5 10.5l7-7M4.6 3.5h5.9v5.9" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
 
 function StepIcon({ direction }: { direction: "prev" | "next" }) {
   return (
@@ -184,7 +176,7 @@ export function ProjectsShowcase() {
                 Read case study
                 <span className={styles.srOnly}> for {item.title}</span>
                 <span className={styles.ctaArrow} aria-hidden="true">
-                  <ArrowIcon />
+                  <BookOpenIcon />
                 </span>
               </Link>
             </section>

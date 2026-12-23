@@ -39,6 +39,12 @@
 }
 
 .linkIcon {
-  width: 15px;
-  height: 15px;
+  width: 16px;
+  height: 16px;
+  transition: transform 240ms cubic-bezier(0.22, 1.4, 0.36, 1);
+}
+
+.link:hover .linkIcon,
+.link:focus-visible .linkIcon {
+  transform: scale(1.15) rotate(-8deg);
 }
